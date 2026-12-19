@@ -1,0 +1,208 @@
+:root {
+    color-scheme: light;
+    --ink: #102d30;
+    --deep: #081f25;
+    --green: #006d5f;
+    --mint: #83e7c6;
+    --gold: #ffda94;
+    --line: #cfdbd6;
+    --paper: #faf9f3;
+    --gutter: clamp(20px, 5.8vw, 80px);
+    --measure: 1140px;
+}
+* { box-sizing: border-box }
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 17px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+    -webkit-text-size-adjust: 100%;
+    overflow-wrap: anywhere;
+}
+a {
+    color: var(--green);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+}
+a:hover { text-decoration-thickness: 2px }
+a:focus-visible, summary:focus-visible { outline: 3px solid #ce8019; outline-offset: 5px }
+#zh:not(:target), #zh:target ~ #en { display: none }
+.wrap { width: min(var(--measure), 100% - var(--gutter) * 2); margin: 0 auto }
+header, .mast, .hero { color: var(--paper); background: var(--deep) }
+header .wrap, footer .wrap, nav, .logo { display: flex; align-items: center }
+header .wrap, footer .wrap { justify-content: space-between; gap: 12px; flex-wrap: wrap }
+header .wrap { padding: 20px 0; border-bottom: 1px solid #ffffff29 }
+.logo, .logo:hover {
+    color: var(--gold);
+    font: bold 28px/1.2 Georgia, "Times New Roman", serif;
+    letter-spacing: -.045em;
+    text-decoration: none;
+}
+.logo span { margin-left: 10px; color: var(--paper) }
+.logo::before {
+    content: "8";
+    display: grid;
+    place-items: center;
+    width: 36px;
+    aspect-ratio: 1;
+    font: bold 16px/1 Arial, sans-serif;
+    color: #001b1f;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff9ea 0 40%, transparent 42%),
+                radial-gradient(circle at 32% 15%, #8babae, #0a1c29 40%, #010a10 80%, #456064);
+    box-shadow: 0 0 0 1px #c7ead077;
+    transform: rotate(-22deg);
+}
+nav { font-size: .93rem; gap: clamp(16px, 3.2vw, 38px) }
+nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none }
+nav a:hover { text-decoration: underline }
+nav [aria-current] { color: var(--mint) }
+.switch { padding-left: clamp(14px, 2.5vw, 32px); position: relative; color: var(--gold) }
+.switch::before { content: ""; position: absolute; left: 0; height: 1.1em; width: 1px; background: #ffffff4d }
+.mast { background: radial-gradient(ellipse at 80% 150%, #16574f, transparent 67%), var(--deep) }
+.mast .wrap { padding: clamp(36px, 6vw, 72px) 0 }
+.kicker {
+    font: 700 12px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--mint);
+    margin: 0 0 16px;
+}
+h1, h2, p { margin: 0 }
+h1, h2 {
+    text-wrap: balance;
+    font-family: Georgia, "Times New Roman", "Songti SC", serif;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+}
+h1 { font-size: clamp(43px, 6.4vw, 78px) }
+h2 { font-size: clamp(27px, 3vw, 36px); line-height: 1.2; margin: 0 0 16px; letter-spacing: -.027em }
+:lang(zh-Hans) :is(h1, h2) { font-weight: 700; letter-spacing: .01em; line-height: 1.25 }
+.intro { font-size: clamp(17px, 1.55vw, 20px); color: #d1e7df; margin-top: 20px; max-width: 62ch }
+:lang(zh-Hans) .intro { max-width: 36em }
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(228px, 28%);
+    gap: clamp(40px, 9vw, 138px);
+    align-items: start;
+    padding: clamp(40px, 7vw, 86px) 0;
+}
+article { max-width: 70ch }
+article section + section { border-top: 1px solid var(--line); margin-top: 34px; padding-top: 32px }
+article p + p, li + li { margin-top: .85em }
+article p, article li, aside p { color: #354e51 }
+strong { color: var(--ink); font-weight: 650 }
+ol { margin: 0; padding-left: 1.4em }
+li::marker { color: var(--green); font-weight: 650 }
+aside {
+    border-top: 3px solid var(--green);
+    padding-top: 20px;
+    font-size: 16px;
+}
+aside h2 { font-size: 27px }
+aside p + p { margin-top: 16px }
+aside a { font-weight: 600 }
+footer { border-top: 1px solid var(--line); color: #4c6461; font-size: .89rem }
+footer .wrap { padding: 26px 0 44px }
+footer .links { display: flex; gap: 12px 22px; flex-wrap: wrap }
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 94% 40%, #106651 0, #0a473f 28%, transparent 73%), var(--deep);
+}
+.hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; padding: clamp(46px, 8vw, 95px) 0 }
+.hero h1 { font-size: clamp(45px, 6vw, 76px) }
+.hero h1 em { color: var(--gold) }
+.actions { margin-top: 28px; display: flex; align-items: center; flex-wrap: wrap; gap: 16px 26px }
+.actions a { color: var(--paper); font-weight: 600 }
+.actions .primary {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--deep);
+    border-radius: 100px;
+    padding: 12px 22px;
+    background: var(--gold);
+}
+.actions .primary:hover { background: #ffe7bc }
+.rack {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.17;
+    background: radial-gradient(ellipse at 60% 48%, #4fcfa242, transparent 67%);
+}
+.rack::before {
+    content: "";
+    position: absolute;
+    width: 112%;
+    height: 1px;
+    background: repeating-linear-gradient(to right, #ffe6a9 0 12px, transparent 12px 20px);
+    top: 58%;
+    left: -8%;
+    transform: rotate(-36deg);
+    opacity: .72;
+}
+.ball {
+    --mid: #1d3542;
+    --dark: #020812;
+    --shine: #698d9f;
+    position: absolute;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse 12% 5% at 45% 8%, #ffffffd9, transparent 95%),
+        radial-gradient(ellipse 5% 12% at 13% 41%, #ffffff88, transparent 95%),
+        radial-gradient(circle at 39% 32%, var(--shine), var(--mid) 35%, var(--dark) 65%, var(--mid) 81%);
+    box-shadow: inset 1px 2px 4px #fff8, inset -2px -3px 6px #0005, 4px 8px 10px #00191394, 10px 21px 25px #0005;
+}
+.ball i {
+    width: 55%;
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, white, #eee8d9 65%, #c4bda7);
+}
+.eight { width: 46%; top: 20%; left: 37%; transform: rotate(-22deg) }
+.eight i { padding: 7% }
+.eight svg { width: 100%; height: 100%; display: block }
+.one {
+    --shine: #ffe690;
+    --mid: #ffbc37;
+    --dark: #b35e06;
+    width: 26%;
+    top: 8%;
+    left: 14%;
+    transform: rotate(23deg);
+}
+.one i::before { content: ""; display: block; height: 65%; width: 25%; margin: 17% auto; background: var(--ink); clip-path: polygon(0 13%,60% 0,100% 0,100% 100%,51% 100%,51% 22%,0 37%) }
+.cue { --shine: #fff; --mid: #ffffed; --dark: #c6c5af; width: 23%; top: 66%; left: 14% }
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 6%; padding: clamp(40px, 6vw, 70px) 0 }
+.features h2 { font-size: 28px }
+.features .kicker { color: var(--green); margin-bottom: 10px }
+@media (max-width: 800px) {
+    .layout, .features { grid-template-columns: minmax(0, 1fr) }
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 0 }
+    .rack { width: min(83%, 325px); justify-self: center; margin-top: 12px }
+    .hero h1 { font-size: clamp(40px, 9.5vw, 66px) }
+}
+@media (max-width: 550px) {
+    body { font-size: 16px }
+    header .wrap { padding: 16px 0 6px; gap: 6px }
+    nav { width: 100%; justify-content: space-between; gap: 8px; font-size: .9rem }
+    .switch { padding-left: 15px }
+    .intro { margin-top: 14px }
+    .actions { font-size: .96rem }
+}
+@media print {
+    body { font-size: 11pt }
+    .wrap { width: 100% }
+    .layout { display: block }
+    aside { margin-top: 24px }
+    nav, .rack, .actions { display: none }
+    header, .mast, .hero { background: none }
+    .intro, h1, .kicker, .logo, .logo span, .hero h1 em { color: black }
+    .mast .wrap, .layout { padding: 16px 0 }
+    h2 { break-after: avoid }
+}
