@@ -129,7 +129,7 @@ footer .links { display: flex; gap: 12px 22px; flex-wrap: wrap }
     position: relative;
     width: 100%;
     aspect-ratio: 1.17;
-    background: radial-gradient(ellipse at 60% 48%, #4fcfa242, transparent 67%);
+    background: radial-gradient(ellipse 50% 48% at 50% 48%, #4fcfa242, transparent 98%);
 }
 .rack::before {
     content: "";
@@ -176,7 +176,7 @@ footer .links { display: flex; gap: 12px 22px; flex-wrap: wrap }
     left: 14%;
     transform: rotate(23deg);
 }
-.one i::before { content: ""; display: block; height: 65%; width: 25%; margin: 17% auto; background: var(--ink); clip-path: polygon(0 13%,60% 0,100% 0,100% 100%,51% 100%,51% 22%,0 37%) }
+.one i::before { content: ""; display: block; height: 65%; width: 25%; margin: 17% auto; background: var(--ink); clip-path: polygon(0 13%,45% 0,81% 0,81% 84%,100% 84%,100% 100%,0 100%,0 84%,34% 84%,34% 24%,0 36%) }
 .cue { --shine: #fff; --mid: #ffffed; --dark: #c6c5af; width: 23%; top: 66%; left: 14% }
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 6%; padding: clamp(40px, 6vw, 70px) 0 }
 .features h2 { font-size: 28px }
